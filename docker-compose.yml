@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["./data:/app/data", "./models:/app/models", "./reports:/app/reports"]
+  retrain:                       # daily drift check + retrain-if-needed
+    build: .
+    command: sh -c "while true; do python -m demandcast.retrain; sleep 86400; done"
+    volumes: ["./data:/app/data", "./models:/app/models", "./reports:/app/reports"]
